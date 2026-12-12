@@ -1,0 +1,36 @@
+# Version control & CI
+.git/
+.github/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / build artifacts
+node_modules/
+build/
+dist/
+*.egg-info/
+*.bundle
+
+# Secrets & runtime state
+.env
+.env.*
+!.env.example
+*.log
+attendance.csv
+config.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

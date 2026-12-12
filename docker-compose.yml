@@ -1,0 +1,37 @@
+services:
+  vision-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vision-ai
+    ports:
+      - "${PORT:-5000}:5000"
+    environment:
+      SECRET_KEY: "${SECRET_KEY:-change-me-to-a-long-random-hex-string}"
+      ADMIN_API_KEY: "${ADMIN_API_KEY:-}"
+      FLASK_DEBUG: "false"
+      IMAGE_PATH: "/app/images"
+      ATTENDANCE_FILE: "/app/data/attendance.csv"
+      CONFIG_FILE: "/app/data/config.json"
+      MAX_CONTENT_LENGTH: "${MAX_CONTENT_LENGTH:-5242880}"
+      RATE_LIMIT_ENABLED: "${RATE_LIMIT_ENABLED:-true}"
+      SESSION_COOKIE_SECURE: "${SESSION_COOKIE_SECURE:-false}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    volumes:
+      - vision_data:/app/data
+      - vision_images:/app/images
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  vision_data:
+  vision_images:

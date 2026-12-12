@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution, packaging, and build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+*.zip
+*.tar.gz
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & local configuration
+.env
+.env.*
+!.env.example
+config.json
+
+# Runtime attendance logs & data
+attendance.csv
+*.log
+data/
+
+# Backup & release artifacts
+*.bundle
+RELEASE_NOTES.md
+checksums.txt
+
+# Images directory content (keep directory structure tracked via .gitkeep)
+images/*
+!images/.gitkeep
+
+# Test and coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDEs & code editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
